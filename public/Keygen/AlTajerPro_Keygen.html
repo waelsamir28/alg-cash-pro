@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALG-CASH PRO — مولد مفاتيح التفعيل (للمطور فقط)</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 60%, #020617 100%);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65);
+    }
+    h1 { margin: 0 0 6px; text-align: center; color: #f59e0b; font-size: 24px; }
+    p.sub { margin: 0 0 22px; text-align: center; color: #94a3b8; font-size: 13px; }
+    label { display: block; text-align: center; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; font-weight: 700; }
+    input, select {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 12px;
+      color: #f8fafc;
+      font-size: 15px;
+      text-align: center;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: #f59e0b; }
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-copy {
+      background: #0d9488;
+      color: #ffffff;
+      margin-top: 10px;
+    }
+    .output {
+      margin-top: 18px;
+      background: #020617;
+      border: 1px dashed #f59e0b;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      display: none;
+    }
+    .key-text {
+      font-family: Consolas, monospace;
+      font-size: 18px;
+      letter-spacing: 1px;
+      color: #34d399;
+      word-break: break-all;
+      font-weight: 700;
+    }
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>ALG-CASH PRO | الجمال برو</h1>
+    <p class="sub">مولد مفاتيح التفعيل دون إنترنت — HMAC-SHA256</p>
+
+    <label for="machineId">كود الجهاز (Machine ID)</label>
+    <input id="machineId" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" />
+
+    <label for="licenseType">نوع الترخيص</label>
+    <select id="licenseType">
+      <option value="LIFE">ترخيص مدى الحياة (Lifetime)</option>
+      <option value="YEAR">ترخيص سنوي (1 Year)</option>
+    </select>
+
+    <button class="btn" onclick="generateKey()">توليد مفتاح التفعيل</button>
+
+    <div id="outputBox" class="output">
+      <div style="font-size:12px;color:#94a3b8;margin-bottom:6px;">مفتاح التفعيل المولد</div>
+      <div id="keyText" class="key-text"></div>
+      <button class="btn btn-copy" onclick="copyKey()">نسخ المفتاح</button>
+    </div>
+
+    <div class="footer">
+      تصميم وتنفيذ: م/ وائل الجمال · الدعم الفني: 01222355769<br />
+      SECRET_SALT: ALTAJER_PRO_WAEL_2026
+    </div>
+  </div>
+
+  <script>
+    const SECRET_SALT = "ALTAJER_PRO_WAEL_2026";
+
+    async function hmacSha256Hex(message, secret) {
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(secret),
+        { name: "HMAC", hash: "SHA-256" },
+        false,
+        ["sign"]
+      );
+      const sig = await crypto.subtle.sign("HMAC", key, enc.encode(message));
+      return Array.from(new Uint8Array(sig))
+        .map(b => b.toString(16).padStart(2, "0").toUpperCase())
+        .join("");
+    }
+
+    async function generateKey() {
+      const rawId = document.getElementById("machineId").value.trim().toUpperCase();
+      const type = document.getElementById("licenseType").value;
+      if (!rawId) {
+        alert("يرجى إدخال كود الجهاز أولاً");
+        return;
+      }
+      const normalizedId = rawId.replace(/[^A-Z0-9]/g, "");
+      const year = new Date().getFullYear();
+      const tag = type === "LIFE" ? "LIFE" : "Y" + (year + 1);
+      const payload = normalizedId + "|" + tag + "|" + SECRET_SALT;
+      const hash = await hmacSha256Hex(payload, SECRET_SALT);
+      const key = tag + "-" + hash.slice(0, 4) + "-" + hash.slice(4, 8) + "-" + hash.slice(8, 12) + "-" + hash.slice(12, 16);
+      document.getElementById("keyText").textContent = key;
+      document.getElementById("outputBox").style.display = "block";
+    }
+
+    function copyKey() {
+      const text = document.getElementById("keyText").textContent;
+      navigator.clipboard?.writeText(text);
+    }
+  </script>
+</body>
+</html>

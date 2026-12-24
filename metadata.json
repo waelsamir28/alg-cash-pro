@@ -1,0 +1,6 @@
+{
+  "name": "ALG-CASH PRO | الجمال برو",
+  "description": "نظام إدارة المحلات التجارية ونقاط البيع والتقسيط متعدد الأنماط — ALG-CASH PRO | الجمال برو",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

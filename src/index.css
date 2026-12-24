@@ -1,0 +1,302 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --app-font: 'Cairo', sans-serif;
+  --app-font-size: 14px;
+  --app-font-weight: 600;
+  --bg: #090D16;
+  --surface: #111827;
+  --surface-card: #1F2937;
+  --ink: #F3F4F6;
+  --ink-muted: #9CA3AF;
+  --accent-primary: #F59E0B;
+  --accent-secondary: #10B981;
+  --accent-glow: rgba(245, 158, 11, 0.25);
+  --table-header-bg: #1F2937;
+  --table-header-text: #F59E0B;
+  --table-row-hover: #1E293B;
+  --btn-radius: 10px;
+  --btn-border-width: 1px;
+  --btn-font-weight: 700;
+  --menu-glass-opacity: 0.85;
+  --menu-bg: #111827;
+  --menu-btn-bg: #1F2937;
+  --menu-btn-hover: rgba(245, 158, 11, 0.12);
+  --menu-btn-active: #F59E0B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--app-font);
+  font-size: var(--app-font-size);
+  font-weight: var(--app-font-weight);
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #F59E0B;
+  color: #090D16;
+}
+
+/* Variation 1 Ambient Obsidian Shell */
+.v1-shell-bg {
+  background: radial-gradient(circle at 10% 20%, #111827 0%, #090D16 90%);
+}
+
+.v1-hero-banner {
+  background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.v1-hero-banner::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -10%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.v1-brand-badge {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.v1-tab-active {
+  background: #F59E0B;
+  color: #090D16;
+  border-color: #F59E0B;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.25);
+}
+
+.v1-nav-item:hover {
+  background: rgba(245, 158, 11, 0.12);
+  color: #F59E0B;
+  transform: translateX(-3px);
+}
+
+.v1-nav-active {
+  background: rgba(245, 158, 11, 0.12);
+  color: #F59E0B;
+  border-right: 3px solid #F59E0B;
+}
+
+.v1-stat-card {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease;
+}
+
+.v1-stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.v1-action-tile {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.v1-action-tile:hover {
+  background: #1F2937;
+  border-color: #F59E0B;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.v1-alert-row {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.22);
+}
+
+/* Strict Center Alignment helper enforced globally on tables and form inputs */
+input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+select,
+textarea {
+  text-align: center;
+}
+
+table th,
+table td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', var(--app-font), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.5);
+}
+
+/* 8 Live Button Hover Animations */
+.btn-anim-soft-lift {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, background-color 180ms ease;
+}
+.btn-anim-soft-lift:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.35);
+}
+
+.btn-anim-smooth-scale {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+}
+.btn-anim-smooth-scale:hover:not(:disabled) {
+  transform: scale(1.035);
+}
+
+.btn-anim-elastic-bounce {
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 180ms ease;
+}
+.btn-anim-elastic-bounce:hover:not(:disabled) {
+  transform: scale(1.06) translateY(-1px);
+}
+
+.btn-anim-light-shine {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 180ms ease, transform 160ms ease;
+}
+.btn-anim-light-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.32) 50%, transparent 75%);
+  transform: translateX(120%);
+  transition: transform 420ms ease;
+  pointer-events: none;
+}
+.btn-anim-light-shine:hover:not(:disabled)::after {
+  transform: translateX(-120%);
+}
+
+.btn-anim-glow {
+  transition: box-shadow 200ms ease, transform 180ms ease;
+}
+.btn-anim-glow:hover:not(:disabled) {
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
+  transform: translateY(-1px);
+}
+
+@keyframes pulseBtn {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+.btn-anim-pulse:hover:not(:disabled) {
+  animation: pulseBtn 900ms ease-in-out infinite;
+}
+
+.btn-anim-tactile {
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+.btn-anim-tactile:active:not(:disabled) {
+  transform: translateY(2px) scale(0.98);
+}
+
+.btn-anim-none {
+  transition: background-color 150ms ease;
+}
+
+/* Smooth Menu Animations */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-scale {
+  animation: fadeInScale 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-slide-right {
+  animation: slideInRight 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Print Stylesheet for Invoices, Receipts, Z-Report & Barcode Stickers */
+@media print {
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-modal-backdrop {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
