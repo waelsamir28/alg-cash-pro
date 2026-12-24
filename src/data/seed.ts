@@ -11,8 +11,8 @@ import {
 } from '../types';
 import { calculateEan13CheckDigit } from '../utils/barcode';
 
-export const APP_LOGO_URL = '/src/assets/images/alg_cash_logo_1798066046842.jpg';
-export const HERO_BACKDROP_URL = '/src/assets/images/erp_hero_backdrop_1798066047387.jpg';
+export const APP_LOGO_URL = './src/assets/images/alg_cash_logo_1798066046842.jpg';
+export const HERO_BACKDROP_URL = './src/assets/images/erp_hero_backdrop_1798066047387.jpg';
 
 export const FONT_OPTIONS = [
   { id: 'Cairo', label: 'Cairo (القاهرة - الافتراضي)', css: "'Cairo', sans-serif" },
